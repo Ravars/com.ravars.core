@@ -1,0 +1,20 @@
+{
+  "name": "com.ravars.core",
+  "version": "1.0.0",
+  "displayName": "Ravars Core",
+  "description": "Essential UI Framework and Utilities for Unity projects.",
+  "unity": "2021.3",
+  "author": {
+    "name": "Ravars"
+  },
+  "keywords": [
+    "utility",
+    "architecture",
+    "ravars"
+  ],
+  "dependencies": {
+    "com.unity.inputsystem": "1.4.4",
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  },
+  "hideInEditor": false
+}

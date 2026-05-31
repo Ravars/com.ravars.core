@@ -1,0 +1,19 @@
+{
+    "name": "Ravars.Core.Editor",
+    "rootNamespace": "Ravars.Core.Editor",
+    "references": [
+        "Ravars.Core.Runtime",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
