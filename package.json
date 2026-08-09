@@ -1,6 +1,6 @@
 {
   "name": "com.ravars.core",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "displayName": "Ravars Core",
   "description": "Essential UI Framework and Utilities for Unity projects.",
   "unity": "2021.3",
