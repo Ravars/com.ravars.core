@@ -34,6 +34,15 @@ namespace Ravars.Core.UI
 
         private void OnEnable()
         {
+            if (upgradeController == null)
+            {
+                upgradeController = UpgradeController.Instance;
+            }
+            if (statController == null)
+            {
+                statController = StatController.Instance;
+            }
+
             if (upgradeController != null)
             {
                 upgradeController.OnUpgradePurchased += HandleUpgradePurchased;

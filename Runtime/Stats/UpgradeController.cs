@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Ravars.Core.Utils;
 
 namespace Ravars.Core.Stats
 {
@@ -9,7 +10,7 @@ namespace Ravars.Core.Stats
     /// Integrates seamlessly with Ravars Core Stats Controller.
     /// </summary>
     [AddComponentMenu("Ravars/Stats/Upgrade Controller")]
-    public class UpgradeController : MonoBehaviour
+    public class UpgradeController : Singleton<UpgradeController>
     {
         [SerializeField] private StatController statController;
         [SerializeField] private List<StatUpgradeSO> registeredUpgrades = new List<StatUpgradeSO>();
@@ -20,6 +21,22 @@ namespace Ravars.Core.Stats
         public event Action<StatUpgradeSO, int> OnUpgradePurchased;
         public IEnumerable<StatUpgradeSO> RegisteredUpgrades => registeredUpgrades;
 
+        public StatController CurrentStatController
+        {
+            get
+            {
+                if (statController == null)
+                {
+                    statController = GetComponent<StatController>();
+                }
+                if (statController == null)
+                {
+                    statController = StatController.Instance;
+                }
+                return statController;
+            }
+        }
+
         public void RegisterUpgrade(StatUpgradeSO upgrade)
         {
             if (upgrade == null) return;
@@ -29,11 +46,18 @@ namespace Ravars.Core.Stats
             }
         }
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
+            if (Instance != this) return;
+
             if (statController == null)
             {
                 statController = GetComponent<StatController>();
+            }
+            if (statController == null)
+            {
+                statController = StatController.Instance;
             }
         }
 
@@ -89,12 +113,13 @@ namespace Ravars.Core.Stats
 
         private void ApplyUpgradeModifier(StatUpgradeSO upgrade, int level)
         {
-            if (statController == null || upgrade == null || upgrade.TargetStat == null) return;
+            var controller = CurrentStatController;
+            if (controller == null || upgrade == null || upgrade.TargetStat == null) return;
 
             // Remove existing modifier for this upgrade if present
             if (_appliedModifiers.TryGetValue(upgrade.Id, out var existingMod))
             {
-                statController.RemoveModifier(upgrade.TargetStat, existingMod);
+                controller.RemoveModifier(upgrade.TargetStat, existingMod);
                 _appliedModifiers.Remove(upgrade.Id);
             }
 
@@ -102,7 +127,7 @@ namespace Ravars.Core.Stats
 
             // Calculate total accumulated modifier value for current level
             double totalModValue = upgrade.ModifierValuePerLevel * level;
-            StatModifier newMod = statController.AddModifier(
+            StatModifier newMod = controller.AddModifier(
                 upgrade.TargetStat,
                 totalModValue,
                 upgrade.ModifierType,
@@ -122,13 +147,14 @@ namespace Ravars.Core.Stats
         {
             if (savedLevels == null) return;
 
+            var controller = CurrentStatController;
             // Remove all currently applied modifiers
             foreach (var kvp in _appliedModifiers)
             {
                 StatUpgradeSO upgrade = registeredUpgrades.Find(u => u != null && u.Id == kvp.Key);
-                if (upgrade != null && statController != null)
+                if (upgrade != null && controller != null)
                 {
-                    statController.RemoveModifier(upgrade.TargetStat, kvp.Value);
+                    controller.RemoveModifier(upgrade.TargetStat, kvp.Value);
                 }
             }
             _appliedModifiers.Clear();

@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Ravars.Core.Utils;
 
 namespace Ravars.Core.Stats
 {
     [AddComponentMenu("Ravars/Stats/Stat Controller")]
-    public class StatController : MonoBehaviour
+    public class StatController : Singleton<StatController>
     {
         [SerializeField] private List<StatDefinition> defaultStats = new List<StatDefinition>();
 
@@ -18,8 +19,11 @@ namespace Ravars.Core.Stats
 
         public IEnumerable<Stat> ActiveStats => _stats.Values;
 
-        private void Awake()
+        protected override void Awake()
         {
+            base.Awake();
+            if (Instance != this) return;
+
             InitializeStats();
         }
 
