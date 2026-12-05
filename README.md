@@ -21,7 +21,7 @@ Reusable Unity 6 core framework providing UI management, stats & upgrades, a ver
 3. Enter the repository URL with a version tag:
 
 ```text
-https://github.com/Ravars/com.ravars.core.git#v1.2.1
+https://github.com/Ravars/com.ravars.core.git#v1.2.2
 ```
 
 Or add it directly to your project's `Packages/manifest.json`:
@@ -29,7 +29,7 @@ Or add it directly to your project's `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.ravars.core": "https://github.com/Ravars/com.ravars.core.git#v1.2.1"
+    "com.ravars.core": "https://github.com/Ravars/com.ravars.core.git#v1.2.2"
   }
 }
 ```

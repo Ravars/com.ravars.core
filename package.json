@@ -1,6 +1,6 @@
 {
   "name": "com.ravars.core",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "displayName": "Ravars Core",
   "description": "Core Unity framework providing UI management, stats & upgrades, versioned save system, debug console, and editor workflow tools.",
   "unity": "6000.0",

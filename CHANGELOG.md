@@ -5,7 +5,7 @@ All notable changes to `com.ravars.core` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.2.2]
 
 ### Changed
 - Updated minimum Unity version in `package.json` from `2021.3` to `6000.0` to match Unity 6 APIs (`FindFirstObjectByType`, `com.unity.ugui` 2.0).
