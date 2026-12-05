@@ -4,8 +4,7 @@
     "references": [
         "Unity.InputSystem",
         "Unity.Netcode.Runtime",
-        "Unity.TextMeshPro",
-        "Newtonsoft.Json"
+        "Unity.TextMeshPro"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
@@ -17,12 +16,12 @@
     "versionDefines": [
         {
             "name": "com.unity.netcode.gameobjects",
-            "expression": "0.0.0",
+            "expression": "2.0.0",
             "define": "RAVARS_NETCODE"
         },
         {
             "name": "com.unity.inputsystem",
-            "expression": "0.0.0",
+            "expression": "",
             "define": "RAVARS_INPUT_SYSTEM"
         }
     ],

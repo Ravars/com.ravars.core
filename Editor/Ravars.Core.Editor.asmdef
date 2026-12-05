@@ -2,8 +2,7 @@
     "name": "Ravars.Core.Editor",
     "rootNamespace": "Ravars.Core.Editor",
     "references": [
-        "Ravars.Core.Runtime",
-        "Unity.InputSystem"
+        "Ravars.Core.Runtime"
     ],
     "includePlatforms": [
         "Editor"

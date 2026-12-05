@@ -2,19 +2,23 @@
   "name": "com.ravars.core",
   "version": "1.2.1",
   "displayName": "Ravars Core",
-  "description": "Essential UI Framework and Utilities for Unity projects.",
-  "unity": "2021.3",
+  "description": "Core Unity framework providing UI management, stats & upgrades, versioned save system, debug console, and editor workflow tools.",
+  "unity": "6000.0",
   "author": {
     "name": "Ravars"
   },
   "keywords": [
     "utility",
     "architecture",
+    "ui",
+    "stats",
+    "save",
     "ravars"
   ],
   "dependencies": {
     "com.unity.inputsystem": "1.4.4",
-    "com.unity.nuget.newtonsoft-json": "3.2.1"
+    "com.unity.nuget.newtonsoft-json": "3.2.1",
+    "com.unity.ugui": "2.0.0"
   },
   "hideInEditor": false
 }

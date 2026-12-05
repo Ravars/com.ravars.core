@@ -1,4 +1,4 @@
-# Mad Smith - Advanced UI Framework Guide
+# Ravars Core - UI Framework Guide
 
 This framework implements a **Hybrid Agnostic UI Architecture**, focused on reducing verbosity, improving scalability, and providing native support for both Mouse/Keyboard and Gamepad.
 

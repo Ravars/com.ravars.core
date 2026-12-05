@@ -9,7 +9,7 @@ namespace Ravars.Core.Editor
     public class PlayToolConfig : ScriptableObject
     {
         [Header("Paths")]
-        public string scenesDirectory = "Assets/Game/_Scenes";
+        public string scenesDirectory = "Assets/Scenes";
         public SceneAsset mainMenuScene;
         
         [Header("Play Modes")]
