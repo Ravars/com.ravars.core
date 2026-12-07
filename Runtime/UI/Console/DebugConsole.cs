@@ -51,6 +51,7 @@ namespace Ravars.Core.UI
         [SerializeField] private KeyCode toggleKey = KeyCode.BackQuote;
 #pragma warning restore 0414
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void InitializeOnLoad()
         {
@@ -59,6 +60,7 @@ namespace Ravars.Core.UI
                 var go = new GameObject("DebugConsole", typeof(DebugConsole));
             }
         }
+#endif
 
         private void Update()
         {

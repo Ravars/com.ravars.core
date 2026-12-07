@@ -1,0 +1,97 @@
+name: Validate UPM Package
+
+on:
+  push:
+    branches: [ master, main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate JSON files (package.json & *.asmdef)
+        run: |
+          python3 - << 'EOF'
+          import json
+          from pathlib import Path
+
+          files = [Path("package.json")] + sorted(Path(".").rglob("*.asmdef"))
+          for f in files:
+              if not f.exists():
+                  raise SystemExit(f"Missing required file: {f}")
+              try:
+                  with f.open("r", encoding="utf-8-sig") as fp:
+                      json.load(fp)
+                  print(f"OK: {f}")
+              except json.JSONDecodeError as e:
+                  raise SystemExit(f"Invalid JSON in {f}: {e}")
+          EOF
+
+      - name: Validate Unity .meta files
+        run: |
+          python3 - << 'EOF'
+          from pathlib import Path
+
+          root = Path(".")
+          missing_meta = []
+          orphan_meta = []
+
+          def is_ignored_by_unity(path: Path) -> bool:
+              for part in path.parts:
+                  if part.startswith(".") or part.endswith("~"):
+                      return True
+              return False
+
+          for item in sorted(root.rglob("*")):
+              if is_ignored_by_unity(item):
+                  continue
+              if item.suffix == ".meta":
+                  target = item.with_name(item.name[:-5])
+                  if not target.exists():
+                      orphan_meta.append(str(item))
+              else:
+                  meta = item.with_name(item.name + ".meta")
+                  if not meta.exists():
+                      missing_meta.append(str(item))
+
+          if missing_meta:
+              print("ERROR: Missing .meta files for:")
+              for p in missing_meta:
+                  print(f"  - {p}")
+
+          if orphan_meta:
+              print("ERROR: Orphaned .meta files (target missing):")
+              for p in orphan_meta:
+                  print(f"  - {p}")
+
+          if missing_meta or orphan_meta:
+              raise SystemExit(1)
+
+          print("OK: All Unity assets/folders have matching .meta files.")
+          EOF
+
+      - name: Verify release tag matches package.json version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          python3 - << 'EOF'
+          import json, os
+
+          ref_name = os.environ["GITHUB_REF_NAME"]
+          tag_version = ref_name.lstrip("v")
+
+          with open("package.json", "r", encoding="utf-8-sig") as fp:
+              pkg_version = json.load(fp)["version"]
+
+          if tag_version != pkg_version:
+              raise SystemExit(
+                  f"Tag '{ref_name}' ({tag_version}) does not match package.json version '{pkg_version}'!"
+              )
+
+          print(f"OK: Tag '{ref_name}' matches package.json version '{pkg_version}'.")
+          EOF

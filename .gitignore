@@ -1,3 +1,28 @@
-# Ignore OS files
+# OS files
 .DS_Store
 Thumbs.db
+Desktop.ini
+
+# IDE & Editor files
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+~$*
+
+# Never ignore Unity .meta files in UPM packages
+!*.meta
