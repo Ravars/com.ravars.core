@@ -5,6 +5,25 @@ All notable changes to `com.ravars.core` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0]
+
+### Added
+- **Debug Console Argument Autocomplete**: Added `[ConsoleSuggestion("key")]` attribute and `DebugConsole.RegisterSuggestionProvider` / `UnregisterSuggestionProvider`, plus automatic built-in suggestions for `enum` and `bool` parameters.
+- **Inline Parameter Signature Hints**: `DebugConsoleView` now displays live command signatures with the active parameter highlighted as you type.
+- **Fuzzy & Quoted Autocomplete**: Added `DebugConsole.AnalyzeInput`, `FilterSuggestions` (`StartsWith` prioritized before `Contains`), and `FormatSuggestionToken` (auto-quotes suggestions containing spaces).
+- **Clickable Suggestion Pills & Quick-Actions Bar**: Added `[ConsoleQuickAction("Label", "command")]`, `PinCommand` / `UnpinCommand` (persisted via `PlayerPrefs`), clickable autocomplete pills, and a 1-click Quick-Actions bar in `DebugConsoleView`.
+- **Command Aliases**: Added `Aliases` support to `[ConsoleCommand]` and `DebugConsole.RegisterCommand`, with deduplicated alias display in `help` (including built-in `?` and `cls`).
+- **Automated Tests & UPM Sample**: Added `Tests/Editor` (`StatTests`, `SaveMigrationRegistryTests`, `DebugConsoleParserTests`), `Tests/Runtime` (`StatControllerTests`, `SaveManagerTests`), and importable `Samples~/IncrementalGame` sample.
+- **CI & Repo Guardrails**: Added GitHub Actions UPM validation workflow (`.github/workflows/validate-package.yml`) checking JSON validity, `.meta` completeness, and release tag/version parity, plus expanded `.gitignore`.
+
+### Changed
+- Guarded `DebugConsole.InitializeOnLoad()` with `#if UNITY_EDITOR || DEVELOPMENT_BUILD` so it does not auto-spawn in production release builds.
+
+### Fixed
+- Fixed `DivideByZeroException` in `DebugConsoleView.HandleTabKey` when Tab-completing a 0-parameter command.
+- Fixed `DebugConsoleView` scroll log clipping and invisible text by adding `ContentSizeFitter` to `ScrollLog/Content` and replacing `Image` + `Mask` (0 alpha) on `Viewport` with `RectMask2D`.
+- Fixed root `RectTransform` stretching in `DebugConsoleView.AssembleRuntimeUI` and `UIFrameworkDashboard.CreatePrefabForView`.
+
 ## [1.2.2]
 
 ### Changed

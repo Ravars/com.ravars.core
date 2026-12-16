@@ -8,12 +8,14 @@ namespace Ravars.Core.UI
         public string Name { get; }
         public string Description { get; }
         public bool RunOnServer { get; set; }
+        public string[] Aliases { get; set; }
 
         public ConsoleCommandAttribute(string name, string description = "")
         {
             Name = name;
             Description = description;
             RunOnServer = false;
+            Aliases = Array.Empty<string>();
         }
     }
 }

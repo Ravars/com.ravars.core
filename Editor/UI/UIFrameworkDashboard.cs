@@ -161,6 +161,15 @@ namespace Ravars.Core.Editor
         {
             // 1. Create a temporary GameObject with the component in the scene
             GameObject tempGo = new GameObject(type.Name, typeof(RectTransform), type);
+            var rootRect = tempGo.GetComponent<RectTransform>();
+            if (rootRect != null)
+            {
+                rootRect.anchorMin = Vector2.zero;
+                rootRect.anchorMax = Vector2.one;
+                rootRect.offsetMin = Vector2.zero;
+                rootRect.offsetMax = Vector2.zero;
+                rootRect.pivot = new Vector2(0.5f, 0.5f);
+            }
             
             // 2. Call AssembleRuntimeUI on the component to build the UI structure
             var method = type.GetMethod("AssembleRuntimeUI", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
