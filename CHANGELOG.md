@@ -5,6 +5,15 @@ All notable changes to `com.ravars.core` will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1]
+
+### Fixed
+- Fixed `UIManager` leaking and re-instantiating `UIView` instances when `DestroyOnClose = false` (such as `DebugConsoleView`). Closed non-destroyed views are now cached in `_cachedViews`, reused on re-open without re-initializing, and cleaned up on `CloseAll()`.
+
+### Added
+- Added `UIManagerTests` PlayMode regression tests covering cached view reuse and `CloseAll()` cleanup.
+- Added `Documentation~/DEBUG_CONSOLE_GUIDE.md` tutorial for Debug Console autocomplete, aliases, and quick actions.
+
 ## [1.3.0]
 
 ### Added

@@ -12,6 +12,7 @@ namespace Ravars.Core.UI
         [SerializeField] private Transform[] layerContainers; // Map to UILayer enum indices
 
         private readonly Dictionary<Type, UIView> _activeViews = new Dictionary<Type, UIView>();
+        private readonly Dictionary<Type, UIView> _cachedViews = new Dictionary<Type, UIView>();
         private readonly Dictionary<UILayer, List<UIView>> _layers = new Dictionary<UILayer, List<UIView>>();
 
         protected override void Awake()
@@ -30,8 +31,12 @@ namespace Ravars.Core.UI
 
             if (_activeViews.TryGetValue(type, out UIView existingView))
             {
-                BringToFront(existingView);
-                return (T)existingView;
+                if (existingView != null)
+                {
+                    BringToFront(existingView);
+                    return (T)existingView;
+                }
+                _activeViews.Remove(type);
             }
 
             UIWindowAttribute attribute = type.GetCustomAttribute<UIWindowAttribute>();
@@ -39,6 +44,18 @@ namespace Ravars.Core.UI
             {
                 Debug.LogError($"View {type.Name} is missing UIWindowAttribute!");
                 return null;
+            }
+
+            if (_cachedViews.TryGetValue(type, out UIView cachedView))
+            {
+                _cachedViews.Remove(type);
+                if (cachedView != null)
+                {
+                    _activeViews[type] = cachedView;
+                    ProcessLayerLogic(cachedView, attribute.Layer);
+                    cachedView.Show();
+                    return (T)cachedView;
+                }
             }
 
             GameObject prefab = Resources.Load<GameObject>(attribute.PrefabPath);
@@ -93,6 +110,10 @@ namespace Ravars.Core.UI
                 if (attribute.DestroyOnClose)
                 {
                     Destroy(view.gameObject);
+                }
+                else
+                {
+                    _cachedViews[type] = view;
                 }
 
                 // Handle layer restoration (e.g., if it was a Window with Swap)
@@ -191,7 +212,16 @@ namespace Ravars.Core.UI
                 }
             }
 
+            foreach (var cachedView in _cachedViews.Values)
+            {
+                if (cachedView != null)
+                {
+                    Destroy(cachedView.gameObject);
+                }
+            }
+
             _activeViews.Clear();
+            _cachedViews.Clear();
 
             foreach (var layerList in _layers.Values)
             {

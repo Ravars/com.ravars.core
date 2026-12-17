@@ -21,7 +21,7 @@ Reusable Unity 6 core framework providing UI management, stats & upgrades, a ver
 3. Enter the repository URL with a version tag:
 
 ```text
-https://github.com/Ravars/com.ravars.core.git#v1.3.0
+https://github.com/Ravars/com.ravars.core.git#v1.3.1
 ```
 
 Or add it directly to your project's `Packages/manifest.json`:
@@ -29,7 +29,7 @@ Or add it directly to your project's `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.ravars.core": "https://github.com/Ravars/com.ravars.core.git#v1.3.0"
+    "com.ravars.core": "https://github.com/Ravars/com.ravars.core.git#v1.3.1"
   }
 }
 ```
@@ -41,7 +41,7 @@ Or add it directly to your project's `Packages/manifest.json`:
 | Module | Namespace | Description |
 | :--- | :--- | :--- |
 | **UI Framework** | `Ravars.Core.UI` | Layered `UIManager`, `UIView`, `[UIWindow]` attribute, `UILayer`, `InputStateMonitor`, and `StatUpgradeShopUI`. See `Documentation~/UI_FRAMEWORK_GUIDE.md`. |
-| **Debug Console** | `Ravars.Core.UI` | Plug-and-play in-game console (`DebugConsole`, `DebugConsoleView`, `[ConsoleCommand]`, `[ConsoleSuggestion]`, `[ConsoleQuickAction]`) toggled with `` ` ``, featuring argument autocomplete, inline signature hints, fuzzy/quoted matching, command aliases, clickable pills, pinned quick actions, and optional NGO 2.x server RPC execution (`DebugConsoleNetworkBridge`). |
+| **Debug Console** | `Ravars.Core.UI` | Plug-and-play in-game console (`DebugConsole`, `DebugConsoleView`, `[ConsoleCommand]`, `[ConsoleSuggestion]`, `[ConsoleQuickAction]`) toggled with `` ` ``, featuring argument autocomplete, inline signature hints, fuzzy/quoted matching, command aliases, clickable pills, pinned quick actions, and optional NGO 2.x server RPC execution (`DebugConsoleNetworkBridge`). See `Documentation~/DEBUG_CONSOLE_GUIDE.md`. |
 | **Stats & Upgrades** | `Ravars.Core.Stats` | `StatController`, `UpgradeController`, `StatDefinition`, `StatUpgradeSO`, and Flat / PercentAdd / PercentMult modifiers. |
 | **Save System** | `Ravars.Core.Save` | Generic `SaveManager<T>` supporting JSON and GZip-compressed binary slots, plus sequential schema migrations via `ISaveData` and `SaveMigrationRegistry`. |
 | **Utilities** | `Ravars.Core.Utils` | `Singleton<T>` and `PersistentSingleton<T>`. |
